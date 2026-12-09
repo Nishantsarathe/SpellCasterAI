@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpellCaster AI — Arcane Nexus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/design-system.css"><link rel="stylesheet" href="css/landing.css">
+</head><body>
+<canvas id="bg"></canvas>
+<header class="hero wrap">
+  <div class="portal"><i></i><i></i><i></i>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#F5C76A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l12-12"/><path d="M15 9l-1.5-3.5L17 4l-1 3.5L19.5 9 16 10z"/><path d="M19 3v2M20 4h-2M6 5v1.5M6.75 5.75h-1.5"/></svg></div>
+  <h1 class="title">SPELLCASTER AI</h1>
+  <div class="tag">“Your movements. Your imagination. Your magic.”</div>
+  <p class="lead">Turn your Android smartphone into a magical motion controller. Perform movements, cast spells, and experience real-time AI-powered gesture recognition.</p>
+  <a class="btn primary cta" href="app.html#/studio">ENTER THE MAGIC STUDIO</a>
+  <div class="muted small" style="margin-top:18px">No camera. No computer vision. Only your phone's built-in motion sensors via HyperIMU.</div>
+</header>
+
+<section class="sec"><h2>How It Works</h2>
+  <div class="grid g4">
+    <div class="glass gborder step"><b>1</b><h3>Stream</h3><p class="muted small">HyperIMU on your Android phone streams accelerometer &amp; gyroscope over Wi-Fi (UDP/TCP).</p></div>
+    <div class="glass gborder step"><b>2</b><h3>Process</h3><p class="muted small">The Python server filters, calibrates and segments each movement in real time.</p></div>
+    <div class="glass gborder step"><b>3</b><h3>Recognize</h3><p class="muted small">Dynamic Time Warping (and optional ML) compare your motion with your trained spells.</p></div>
+    <div class="glass gborder step"><b>4</b><h3>Cast</h3><p class="muted small">A recognised gesture triggers a unique cinematic spell animation.</p></div>
+  </div></section>
+
+<section class="sec"><div class="phone-demo"></div><h2>Features</h2>
+  <div class="grid g3">
+    <div class="glass feat"><h3>Live motion trail</h3><p class="muted small">A glowing gesture trail driven by real gyroscope data — never a canned animation.</p></div>
+    <div class="glass feat"><h3>Teach your own spells</h3><p class="muted small">Record 3–5 samples, compare consistency, save, test. Custom spells persist in SQLite.</p></div>
+    <div class="glass feat"><h3>15 spell library</h3><p class="muted small">Fifteen spells, fifteen distinct canvas effects. Calibrate each to the way <i>you</i> move.</p></div>
+    <div class="glass feat"><h3>Honest recognition</h3><p class="muted small">Confidence scores, unknown-gesture rejection, ambiguity rejection and cooldowns.</p></div>
+    <div class="glass feat"><h3>Device Center</h3><p class="muted small">Real connection states from observed packets, plus diagnostics for IP, port and firewall.</p></div>
+    <div class="glass feat"><h3>Offline backup</h3><p class="muted small">Replay HyperIMU CSV recordings through the same pipeline.</p></div>
+  </div></section>
+
+<section class="sec"><h2>Spell Library</h2><div class="chips" id="spells"></div></section>
+
+<section class="sec"><h2>Technology</h2>
+  <div class="chips"><span class="badge chip info">Python 3.11+</span><span class="badge chip info">FastAPI</span><span class="badge chip info">NumPy / SciPy</span><span class="badge chip info">scikit-learn</span><span class="badge chip info">SQLite</span><span class="badge chip info">WebSockets</span><span class="badge chip info">Canvas API</span><span class="badge chip info">HyperIMU</span></div>
+  <div style="text-align:center;margin-top:36px"><a class="btn gold cta" href="app.html#/studio">ENTER THE MAGIC STUDIO</a></div></section>
+<footer>SpellCaster AI — Arcane Nexus · Inspired by deftio/SpellCatcher · Not affiliated with any wizarding franchise owner.</footer>
+<script>
+const names=["Lumos","Nox","Alohomora","Accio","Expelliarmus","Wingardium Leviosa","Stupefy","Petrificus Totalus","Incendio","Aguamenti","Expecto Patronum","Riddikulus","Flipendo","Impedimenta","Rictusempra"];
+document.getElementById("spells").innerHTML=names.map(n=>`<span class="glass chip">${n}</span>`).join("");
+const c=document.getElementById("bg"),x=c.getContext("2d");let W,H,P=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+for(let i=0;i<70;i++)P.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2+.4,v:Math.random()*.3+.05,h:Math.random()<.2?45:270});
+(function f(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.fillStyle=`hsla(${p.h},90%,70%,.55)`;x.beginPath();x.arc(p.x%W,p.y,p.r,0,7);x.fill()}requestAnimationFrame(f)})();
+</script></body></html>

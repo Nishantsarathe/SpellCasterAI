@@ -1,0 +1,21 @@
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px 40px;position:relative;overflow:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+.portal{position:relative;width:260px;height:260px;margin-bottom:26px}
+.portal i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--violet);border-bottom-color:var(--cyan);animation:spin 9s linear infinite;filter:drop-shadow(0 0 14px rgba(168,85,247,.7))}
+.portal i:nth-child(2){inset:22px;animation-duration:6s;animation-direction:reverse;border-top-color:var(--gold);border-bottom-color:var(--purple)}
+.portal i:nth-child(3){inset:48px;animation-duration:4s;border-top-color:var(--cyan);border-bottom-color:var(--violet)}
+.portal svg{position:absolute;inset:78px;width:104px;height:104px;animation:float 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-8px) rotate(6deg)}}
+.title{font-size:clamp(40px,8vw,84px);background:linear-gradient(180deg,#fff,#c4b5fd 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 60px rgba(168,85,247,.45);letter-spacing:.14em}
+.tag{font:italic 22px var(--display);color:var(--gold);margin:14px 0 10px}.lead{max-width:640px;color:var(--muted);font-size:17px;margin:0 auto 30px}
+.cta{font-size:15px;padding:15px 34px;letter-spacing:.14em;border-radius:14px}
+section.sec{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:70px 22px}
+section.sec h2{font-size:30px;text-align:center;margin-bottom:34px}
+.step{padding:22px;text-align:center}.step b{display:block;font:700 34px var(--display);color:var(--violet)}
+.feat{padding:20px}.feat h3{font-size:15px;margin-bottom:6px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.chip{padding:9px 16px;border-radius:99px}
+.phone-demo{width:150px;height:260px;margin:0 auto 20px;border-radius:26px;border:2px solid var(--violet);background:rgba(139,92,246,.08);position:relative;animation:wand 4s ease-in-out infinite;box-shadow:0 0 40px rgba(168,85,247,.35)}
+.phone-demo::after{content:"";position:absolute;left:50%;top:10px;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:var(--violet)}
+@keyframes wand{0%,100%{transform:rotate(-14deg) translateX(-24px)}50%{transform:rotate(14deg) translateX(24px)}}
+footer{position:relative;z-index:1;text-align:center;padding:40px;color:var(--muted);font-size:13px}
